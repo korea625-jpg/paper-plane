@@ -41,7 +41,7 @@ section>*{pointer-events:auto}section[hidden],[hidden]{display:none!important}
 <section id="home">
 <h1>종이비행기</h1>
 <div class="panel"><div id="place" class="row"><button id="pl-gym">체육관</button><button id="pl-city">도심 질주</button><button id="pl-task">도전</button><button id="pl-shop">상점</button></div><div id="tkbar" hidden><p id="tkt"></p><button id="tkx">그만두기</button></div><div id="tabs" class="row"><button id="tb-base">기본</button><button id="tb-odd">별난</button><button id="tb-sp">신기한</button><button id="tb-far">멀리</button><button id="tb-mine">내 것</button></div><div id="picks"></div><p id="info"></p><p id="pinf"></p><div id="papers" class="row"></div>
-<div class="row"><button id="start" class="go">접기 시작</button><button id="del" hidden>삭제</button></div></div>
+<div class="row"><button id="start" class="go">접기 시작</button><button id="pho" style="flex:none;min-width:72px">사진</button><button id="del" hidden>삭제</button></div></div>
 </section>
 
 <style>
@@ -86,7 +86,7 @@ section>*{pointer-events:auto}section[hidden],[hidden]{display:none!important}
 <p id="rtip"></p>
 <div class="row"><button id="again" class="go">다시 날리기</button><button id="nxt" class="go" hidden>다음 미션</button><button id="rem" hidden style="flex:1;min-height:54px">유령과 재대결</button></div>
 <div class="row"><button id="fix">고쳐 접기</button><button id="keep">이 비행기 저장</button><button id="new">다른 비행기</button></div>
-<div class="row"><button id="share">도전장 보내기</button><button id="list">도전 목록</button></div>
+<div class="row"><button id="share">도전장 보내기</button><button id="pho2">사진</button><button id="list">도전 목록</button></div>
 </div></section>
 <div id="score" hidden><b id="scn">0</b><span id="cbx"></span><i id="cbb"></i><span id="cnn"></span></div><button id="itb" hidden></button><div id="pop"></div><div id="cnp" aria-hidden="true"></div><div id="mk" hidden></div>
 <style>
@@ -132,6 +132,7 @@ section>*{pointer-events:auto}section[hidden],[hidden]{display:none!important}
 <h2>꼬리 연기</h2><p>모든 장소에서 보여요. 비행에는 영향이 없어요.</p><div id="str"></div>
 <h2>종이 무늬</h2><p>한 번 사면 계속 쓸 수 있어요.</p><div id="spp"></div></div></div>
 <div id="duel" class="pop" hidden><div><h2>친구가 도전장을 보냈어요</h2><p id="dut"></p><div class="row"><button id="dugo" class="go">도전 받기</button><button id="dux">나중에</button></div></div></div>
+<div id="phbox" class="pop" hidden><div style="max-height:94vh;overflow-y:auto"><h2>기념사진</h2><img id="phi" alt="내 종이비행기 기념사진" style="display:block;width:100%;max-height:56vh;object-fit:contain;margin:8px 0;-webkit-touch-callout:default;user-select:auto"><p id="phm" role="status"></p><div class="row"><button id="pha" style="flex:1">다른 각도</button><button id="phd" style="flex:1">저장</button></div><div class="row" style="margin-top:8px"><button id="phs" class="go" hidden>공유하기</button><button id="phx" style="flex:1;min-height:54px">닫기</button></div></div></div>
 <div id="cpbox" class="pop" hidden><div><h2>보내기</h2><p id="cpmsg"></p><textarea id="cptx" readonly aria-label="보낼 글"></textarea><div class="row"><button id="cpx" class="go">닫기</button></div></div></div>
 <button id="mute" class="dark" aria-pressed="false">소리 켬</button>
 <p id="fail" hidden>3D 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p>
@@ -702,7 +703,7 @@ const artUI=()=>{const C=$('pcol');if(!C.children.length){PC.forEach((c,j)=>{con
  [...C.children].forEach((b,j)=>artTap(b,j===AR.c));[...$('plin').children].forEach((b,j)=>artTap(b,j===AR.S[AR.s].k));for(const t of['pen','fill','rub','st0','st1','st2'])artTap($('pt-'+t),AR.t===t);for(let j=0;j<3;j++){artTap($('pz'+j),AR.b===j);artTap($('ps'+j),AR.i===ART0+j)}artTap($('pf0'),AR.s===0);artTap($('pf1'),AR.s===1);artTap($('pmir'),AR.m);$('pundo').disabled=!AR.S[AR.s].h.length};
 const artDraw=pv=>{const e=$('pcv'),g=e.getContext('2d'),s=AR.S[AR.s];if(e.width!==PW){e.width=PW;e.height=PH}g.drawImage(s.base,0,0);g.drawImage(s.p,0,0);g.drawImage(s.l,0,0);g.strokeStyle='#1f4f8230';g.lineWidth=2;g.setLineDash([6,12]);g.beginPath();g.moveTo(PW/2,0);g.lineTo(PW/2,PH);g.stroke();g.setLineDash([]);if(pv!==0&&!AR.dn)artPrev()};
 const artPrev=()=>{const i=AR.i,o=TX[i],p=sv.pap,t0=task;TX[i]={c:AR.S.map(artComp),t:[]};sv.pap=i;task=null;const q=preset(sv.id),m=mine(sv.id);try{thumb($('pprev'),(m||(q?idealOf(q):FREE)).ops)}finally{TX[i]=o;sv.pap=p;task=t0}};
-const artPush=()=>{const s=AR.S[AR.s];s.h.push(mk(PW,PH,g=>g.drawImage(s.p,0,0)));if(s.h.length>10)s.h.shift();AR.dirty=1};
+const artPush=()=>{const s=AR.S[AR.s];s.h.push({c:mk(PW,PH,g=>g.drawImage(s.p,0,0)),base:s.base,k:s.k,l:s.l});if(s.h.length>10)s.h.shift();AR.dirty=1};
 const PZ=[14,30,62];
 const artLine=(a,b)=>{const s=AR.S[AR.s],g=s.p.getContext('2d'),z=PZ[AR.b];const go=f=>{g.save();if(AR.t==='rub'){g.globalCompositeOperation='destination-out';g.strokeStyle='#000'}else g.strokeStyle=g.createPattern(grain(PC[AR.c]),'repeat');g.lineWidth=AR.t==='rub'?z*1.5:z;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(f(a[0]),a[1]);g.lineTo(f(b[0])+.01,b[1]);g.stroke();g.restore()};go(x=>x);if(AR.m)go(x=>PW-x)};
 const artStamp=(p)=>{const s=AR.S[AR.s],g=s.p.getContext('2d'),r=PZ[AR.b]*1.5+14,f=STP[+AR.t[2]][1];for(const x of AR.m&&Math.abs(p[0]-PW/2)>r*.5?[p[0],PW-p[0]]:[p[0]]){g.save();g.translate(x,p[1]);g.beginPath();f(g,r);g.fillStyle=PC[AR.c];g.fill();g.lineWidth=4;g.lineJoin='round';g.strokeStyle=AR.c===10?'#ffffffb0':'#26241f';g.stroke();g.restore()}};
@@ -714,7 +715,7 @@ const artPt=e=>{const r=$('pcv').getBoundingClientRect();return[(e.clientX-r.lef
  e.onpointermove=v=>{if(!AR||!AR.dn)return;const p=artPt(v);artLine(AR.dn,p);AR.dn=p;artDraw(0)};e.onpointerup=e.onpointercancel=()=>{if(AR&&AR.dn){AR.dn=null;artPrev()}}}
 for(const t of['pen','fill','rub','st0','st1','st2'])$('pt-'+t).onclick=()=>{AR.t=t;artUI()};for(let j=0;j<3;j++){$('pz'+j).onclick=()=>{AR.b=j;artUI()};$('ps'+j).onclick=()=>{artKeep();artOpen(ART0+j)}}
 $('pf0').onclick=()=>{AR.s=0;artUI();artDraw()};$('pf1').onclick=()=>{AR.s=1;artUI();artDraw()};$('pmir').onclick=()=>{AR.m=!AR.m;artUI()};
-$('pundo').onclick=()=>{const s=AR.S[AR.s],h=s.h.pop();if(h){const g=s.p.getContext('2d');g.clearRect(0,0,PW,PH);g.drawImage(h,0,0);artDraw();artUI()}};
+$('pundo').onclick=()=>{const s=AR.S[AR.s],h=s.h.pop();if(h){const g=s.p.getContext('2d');g.clearRect(0,0,PW,PH);g.drawImage(h.c,0,0);s.base=h.base;s.k=h.k;s.l=h.l;artDraw();artUI()}};
 $('pclr').onclick=()=>{const s=AR.S[AR.s];artPush();s.p.getContext('2d').clearRect(0,0,PW,PH);s.base=blank();s.k=0;s.l=lineOf(0);artDraw();artUI()};
 /* 저장 */
 const artKeep=()=>{if(!AR.dirty)return true;art[AR.i]=AR.S.map(artComp);repaper(AR.i);sv.pap=AR.i;save();return artSave()};
@@ -722,7 +723,9 @@ $('pdone').onclick=()=>{const ok=artKeep();if(!ok){$('pmsg').textContent='이 �
 
 /* ================= 접는 책상 ================= */
 let VW=0,VH=0,dpr=1,desk;
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;R.setPixelRatio(dpr);R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.fov=VW<VH?62:46;cam.updateProjectionMatrix();cv.width=VW*dpr;cv.height=VH*dpr;
+const QL=[2,1.5,1.15,.9];let qi=0,qt=0,qn=0,q0=0,qOff=false;const qPR=()=>Math.min(dpr,QL[qi]);
+const qTick=d=>{if(qOff||scr==='fold'||d>.25||d<=0||document.hidden)return;qt+=d;if(++qn<90)return;const m=qt/qn;qt=qn=0;if(q0){if(m>q0*.93){qOff=true;qi=q0i;R.setPixelRatio(qPR());return}q0=0}if(m<1/40)return;let j=qi;while(j<QL.length-1&&Math.min(dpr,QL[j])===qPR())j++;if(Math.min(dpr,QL[j])===qPR()){qOff=true;return}q0=m;q0i=qi;qi=j;R.setPixelRatio(qPR())};let q0i=0;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;R.setPixelRatio(qPR());R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.fov=VW<VH?62:46;cam.updateProjectionMatrix();cv.width=VW*dpr;cv.height=VH*dpr;
  desk=mk(Math.ceil(VW),Math.ceil(VH),(g,w,h)=>{const q=g.createRadialGradient(w*.3,h*.22,0,w*.45,h*.45,Math.hypot(w,h)*.75);q.addColorStop(0,'#5c5f61');q.addColorStop(.55,'#434648');q.addColorStop(1,'#26282a');g.fillStyle=q;g.fillRect(0,0,w,h);const s=g.getImageData(0,0,w,h),d=s.data;for(let i=0;i<d.length;i+=4){const x=(i>>2)%w,y=(i>>2)/w|0,k=(Math.random()-.5)*13+((x+y)&1?1.6:-1.6);d[i]+=k;d[i+1]+=k;d[i+2]+=k}g.putImageData(s,0,0)})};
 addEventListener('resize',size);size();
 const pathOf=(g,P,v)=>{g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](v.x+p[0]*v.sc,v.y+p[1]*v.sc));g.closePath()};
@@ -863,8 +866,23 @@ const tick=(t,dt)=>{if(rnA)rnA.gain.setTargetAtTime(!sv.mute&&scr!=='fold'&&wx()
   for(const g of fanG.children)g.userData.bl.rotation.y+=dt*16;
   const near=course.filter(o=>o.f&&o.z<cp.z+3).slice(0,3);for(let i=0;i<DN;i++){const o=near[i%3];if(!o){dust[i*3+1]=-9;continue}const h=((rr(i)*7+t*o.p*.55*(0.7+rr(i+9)*.6))%7),r=(.15+rr(i+3)*.95)*(1+h*.09),a=rr(i+5)*6.28+h*.35;dust[i*3]=o.x+Math.cos(a)*r;dust[i*3+1]=.6+h;dust[i*3+2]=o.z+Math.sin(a)*r}dustG.attributes.position.needsUpdate=true}
  if(isCity()){if(rnL.visible)rain(t);const p=plG.position;CT.update(t,dt,p.x,p.y,p.z)}R.render(isCity()?C3:S3,cam);if(scr==='fly')drawGoal()};
-let last=0;const loop=n=>{const dt=Math.min(.04,(n-last)/1000||0);last=n;tick(n/1000,dt);requestAnimationFrame(loop)};
-const boot=d=>{if(d&&d.task){task=d.task;if(task.type==='mission')mkMission(task.i);else if(task.type==='daily')mkDaily()}home();artLoad();readHash();if(d&&d.cur){cur=d.cur;ready()}else if(d&&d.ops){sv.id='free';startFold(d.ops)}requestAnimationFrame(loop)};
+let last=0;const loop=n=>{const dt=Math.min(.04,(n-last)/1000||0);qTick((n-last)/1000);last=n;tick(n/1000,dt);requestAnimationFrame(loop)};
+const boot=d=>{if(d&&d.task){task=d.task;if(task.type==='mission')mkMission(task.i);else if(task.type==='daily')mkDaily()}/* ================= 기념사진 ================= */
+const PHW=1080,PHH=1350,phC=new T.PerspectiveCamera(42,PHW/PHH,.05,260),PHA=[[.72,.62,.14],[-.6,.8,-.1],[2.5,.55,-.12],[0,1.25,0]];let ph=null;
+const photoShot=()=>{const L=[sl,rgG,ghG,obG,cnG,tlMs,dustM,fanG,ringG,recG,tgG,cpM],V=L.map(o=>o.visible),q=plG.position.clone(),ro=plG.rotation.clone(),sc=plG.scale.clone();L.forEach(o=>o.visible=false);
+ const hy=isCity()?RH+1.75:4.2,[a,h,ro2]=PHA[ph.a];place(0,hy,0,.1,a,ro2);if(isCity())CT.update(performance.now()/1000,0,0,hy,0);phC.position.set(0,hy+h,1.75);phC.lookAt(0,hy+(h>1?-.05:.02),0);
+ phC.far=Math.max(cam.far,900);phC.updateProjectionMatrix();R.setPixelRatio(1);R.setSize(PHW,PHH,false);R.render(isCity()?C3:S3,phC);
+ const c=mk(PHW,PHH,(g,w,hh)=>{g.drawImage(R.domElement,0,0,w,hh);const k=g.createLinearGradient(0,hh-330,0,hh);k.addColorStop(0,'#0000');k.addColorStop(1,'#000c');g.fillStyle=k;g.fillRect(0,hh-330,w,330);g.fillStyle='#fff';g.textAlign='left';const f='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif';let z=78;g.font=`800 ${z}px ${f}`;while(g.measureText(ph.n).width>w-120&&z>36){z-=4;g.font=`800 ${z}px ${f}`}g.fillText(ph.n,60,hh-118);g.font=`500 34px ${f}`;g.fillStyle='#fffd';g.fillText('종이비행기 접어 날리기',60,hh-58);g.textAlign='right';g.fillText('paper-plane.aiyoon.com',w-60,hh-58)});
+ R.setPixelRatio(qPR());R.setSize(VW,VH,false);L.forEach((o,i)=>o.visible=V[i]);plG.position.copy(q);plG.rotation.copy(ro);plG.scale.copy(sc);
+ ph.u=c.toDataURL('image/jpeg',.92);$('phi').src=ph.u;const b=atob(ph.u.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);try{ph.f=new File([u],'paper-plane.jpg',{type:'image/jpeg'})}catch(e){ph.f=null}
+ let can=false;try{can=!!(ph.f&&navigator.canShare&&navigator.canShare({files:[ph.f]}))}catch(e){}$('phs').hidden=!can};
+const photo=n=>{ph={n,a:0};$('phm').textContent='사진을 길게 눌러도 저장할 수 있어요.';photoShot();$('phbox').hidden=false};
+$('pho').onclick=()=>{const m=mine(sv.id),p=preset(sv.id);photo(m?m.n:p?p.n:'내 맘대로 비행기')};$('pho2').onclick=()=>photo(cur&&cur.name||'내 비행기');
+$('pha').onclick=()=>{ph.a=(ph.a+1)%PHA.length;photoShot()};$('phx').onclick=()=>{$('phbox').hidden=true;ph=null;$('phi').removeAttribute('src')};
+$('phd').onclick=()=>{const a=el('a');a.href=ph.u;a.download='paper-plane.jpg';document.body.append(a);a.click();a.remove();$('phm').textContent='저장되지 않았으면 사진을 길게 눌러 저장하세요.'};
+$('phs').onclick=async()=>{try{await navigator.share({files:[ph.f]})}catch(e){if(e&&e.name!=='AbortError')$('phm').textContent='여기서는 공유가 안 돼요. 사진을 길게 눌러 저장하세요.'}};
+
+home();artLoad();readHash();if(d&&d.cur){cur=d.cur;ready()}else if(d&&d.ops){sv.id='free';startFold(d.ops)}requestAnimationFrame(loop)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>scr==='fly'||scr==='res'?{cur,task}:scr==='fold'&&!F.pre&&F.st==='flat'?{ops:F.ops}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 
