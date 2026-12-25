@@ -83,7 +83,7 @@ section>*{pointer-events:auto}section[hidden],[hidden]{display:none!important}
 <section id="res" hidden><div class="panel">
 <h2 id="rt"></h2><div id="rd"></div>
 <dl><div><dt id="rbl">최고 기록</dt><dd id="rb"></dd></div><div><dt id="rsl">통과한 링</dt><dd id="rs"></dd></div><div><dt>난 시간</dt><dd id="rq"></dd></div></dl>
-<p id="rtip"></p><p id="rhg"></p>
+<p id="rtip"></p><p id="rhg"></p><button id="gfb" hidden><span id="gft"></span><i class="hgb"><i id="gfw"></i></i></button>
 <div class="row"><button id="again" class="go">다시 날리기</button><button id="nxt" class="go" hidden>다음 미션</button><button id="rem" hidden style="flex:1;min-height:54px">유령과 재대결</button></div>
 <div class="row"><button id="fix">고쳐 접기</button><button id="keep">격납고에 넣기</button><button id="new">다른 비행기</button></div>
 <div class="row"><button id="share">도전장 보내기</button><button id="pho2">사진</button><button id="list">도전 목록</button></div>
@@ -136,7 +136,9 @@ section>*{pointer-events:auto}section[hidden],[hidden]{display:none!important}
 #hang{position:fixed;inset:0;z-index:5;background:var(--sheet);overflow-y:auto}#hang>div{max-width:640px;margin:auto;padding:16px 16px 40px}#hang header{display:flex;justify-content:space-between;align-items:center}#hang h1{font-size:28px}#hgs{color:#4d4f52;font-size:16px;margin:4px 0 14px}
 #hgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#hgl .hgc{padding:0 0 12px;text-align:left;display:flex;flex-direction:column;overflow:hidden;align-items:stretch}#hgl .hgc>:not(canvas){margin:0 12px}#hgl canvas{width:100%;display:block;margin-bottom:9px}#hgl b{font-size:18px;overflow-wrap:anywhere}#hgl span{font-size:14px;margin-top:2px!important}#hgl small{font-size:13px;color:#4d4f52}#hgl .hgc[aria-current]{border:2px solid var(--ink)}.hgb{display:block;height:6px;border-radius:3px;background:#dcd8cd;margin:8px 12px 5px!important;overflow:hidden}.hgb i{display:block;height:100%;background:#1f4f82}
 #nmi{width:100%;font:inherit;font-size:20px;padding:12px;border:1px solid #8a8a86;border-radius:10px;margin:10px 0;background:#fff;color:#1c1d1f}</style>
-<div id="hang" hidden><div><header><h1>내 격납고</h1><button id="hgx">닫기</button></header><p id="hgs"></p><div id="hgl"></div></div></div>
+<div id="hang" hidden><div><header><h1>내 격납고</h1><button id="hgx">닫기</button></header><p id="hgs"></p><div id="hgl"></div><h2>거리 선물</h2><p id="gfs"></p><div id="gfr"></div></div></div>
+<style>#gfb{width:100%;text-align:left;padding:8px 12px;margin-bottom:10px;font-size:14px;min-height:44px}#gfb .hgb{margin:5px 0 0!important}#hang h2{font-size:21px;margin:26px 0 2px}#gfs{color:#4d4f52;font-size:15px;margin-bottom:10px}#gfr{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 8px}.gfi{flex:none;width:104px;text-align:center;font-size:14px}.gfi canvas,#gfc{background:#e7e3d9;border-radius:10px;padding:8px;box-sizing:border-box}.gfi canvas{width:104px;height:116px;object-fit:contain;display:block;margin-bottom:6px}.gfi:not(.on) canvas{opacity:.45}.gfi b,.gfi small{display:block}.gfi small{color:#4d4f52}.gfi.on small{color:#1f4f82;font-weight:700}#gfc{display:block;height:200px;width:auto;margin:12px auto}#gift>div{text-align:center}</style>
+<div id="gift" class="pop" hidden><div><p style="font-weight:700;color:#1f4f82">선물이 열렸어요</p><h2 id="gfh"></h2><canvas id="gfc"></canvas><p id="gfp"></p><div class="row" style="margin-top:12px"><button id="gfx" style="flex:1;min-height:54px">나중에</button><button id="gfgo" class="go">지금 써 보기</button></div></div></div>
 <div id="nmbox" class="pop" hidden><div><h2>비행기 이름 짓기</h2><input id="nmi" maxlength="12" aria-label="비행기 이름" autocomplete="off"><div class="row"><button id="nmr" style="flex:1;min-height:54px">다른 이름</button><button id="nmo" class="go">이 이름으로</button></div></div></div>
 <div id="phbox" class="pop" hidden><div style="max-height:94vh;overflow-y:auto"><h2>기념사진</h2><img id="phi" alt="내 종이비행기 기념사진" style="display:block;width:100%;max-height:56vh;object-fit:contain;margin:8px 0;-webkit-touch-callout:default;user-select:auto"><p id="phm" role="status"></p><div class="row"><button id="pha" style="flex:1">다른 각도</button><button id="phd" style="flex:1">저장</button></div><div class="row" style="margin-top:8px"><button id="phs" class="go" hidden>공유하기</button><button id="phx" style="flex:1;min-height:54px">닫기</button></div></div></div>
 <div id="cpbox" class="pop" hidden><div><h2>보내기</h2><p id="cpmsg"></p><textarea id="cptx" readonly aria-label="보낼 글"></textarea><div class="row"><button id="cpx" class="go">닫기</button></div></div></div>
@@ -242,6 +244,8 @@ const PL=[
  {id:'ginkgo',odd:1,n:'은행잎',d:'앞을 말고 모서리를 두 번 접어 부채처럼 퍼져요.',s:[dn(0,.3),...sy([-.5,.15],[-.12,.53],'앞 모서리를 비스듬히 접어요'),dn(.15,.71,'앞을 다시 아래로 접어요'),W([-.5,1.1],[.26,1.1])]},
  {id:'comet',odd:1,n:'혜성',d:'화살의 코를 깊게 접고 꼬리를 뾰족하게 깎아요.',s:[...C1,...C2,dn(0,.9,'뾰족한 코를 깊게 접어요'),...sy([-.5,A],[-.3,1.214],'꼬리 모서리를 비스듬히 접어요'),W([-.5,1.15],[.2,1.15])]},
  {id:'kiteP',odd:1,n:'방패연',d:'앞뒤를 고르게 접은 네모난 연 모양이에요. 바람을 잘 타요.',s:[dn(0,.8),dn(.4,.66,'접은 변을 한 번 더 접어요'),...sy([-.5,.53],[-.34,.69],'앞 모서리를 작게 접어요'),...sy([-.5,A],[-.36,1.274],'뒤 모서리도 작게 접어요'),W([-.5,1],[.28,1])]},
+ {id:'ufo',odd:1,n:'우주선',d:'앞을 두껍게 접고 네 모서리를 깎은 둥근 비행기예요. 총 10km를 날면 열려요.',s:[...C1,dn(0,1.1,'뾰족한 코를 깊게 접어요'),...sy([-.5,.55],[-.1,.95],'앞 모서리를 크게 접어요'),...sy([-.5,A],[-.25,1.2],'꼬리 모서리를 비스듬히 접어요'),W([-.5,1.05],[.24,1.05])]},
+ {id:'phoenix',odd:1,n:'불사조',d:'앞은 뾰족하고 꼬리는 모아 접어 새처럼 보여요. 마라톤 거리를 날면 열려요.',s:[...C1,dn(0,.86,'뾰족한 코를 깊게 접어요'),...sy([-.43,.43],[-.02,.84],'어깨를 가운데까지 접어요'),...sy([-.5,A],[-.12,1.12],'꼬리 모서리를 가운데 쪽으로 모아 접어요'),W([-.5,.97],[.22,.97])]},
  /* 신기한 비행 */
  {id:'spbat',sp:'bat',n:'박쥐',d:'날개를 펄럭이며 날아요. 존 콜린스의 ‘배트 플레인’처럼 날갯짓하는 비행기를 게임에 맞게 간추렸어요.',s:[dn(0,.56),...sy([-.5,.28],[-.1,.68],'앞 모서리를 비스듬히 접어요'),...sy([-.5,A],[-.22,1.3],'뒤 모서리를 접어 박쥐 날개 끝을 만들어요'),W([-.5,.9],[.34,.9])]},
  {id:'spring',sp:'ring',n:'동그라미',d:'날개가 없는 고리 비행기예요. 앞을 두껍게 말고 양 끝을 둥글게 이어요.',s:[dn(0,A,'종이를 가로로 반 접어요'),dn(.707,.947,'접힌 변을 좁게 접어 올려요'),dn(.827,1.067,'같은 폭으로 한 번 더 말아요'),dn(.947,1.187,'마지막으로 한 번 더 말아요'),{p:[-.5,1.25],q:[.5,1.25],curl:1,t:'양 끝을 둥글게 말아 서로 끼워요'}]},
@@ -493,10 +497,10 @@ const goalPt=()=>task&&(task.type==='mission'&&MS[task.i].gate?{x:0,z:OVZ,y:0,r:
 const setGoal=()=>{const g=goalPt();rgG.visible=rush();tgG.visible=!!g;if(!g)return;(isCity()?C3:S3).add(tgG);tgG.position.set(g.x,g.y,g.z);tgG.scale.set(g.r,1,g.r);tgG.userData.p.scale.y=g.duel?isCity()?30:7:34};
 const drawGoal=()=>{const g=goalPt(),e=$('mk'),on=g&&scr==='fly'&&B&&B.on<2;e.hidden=!on;if(!on)return;const d=Math.hypot(g.x-B.x,g.z-B.z);tgV.set(g.x,g.y+(g.duel?2:5),g.z).project(cam);const bh=tgV.z>1;let x=(bh?-Math.sign(tgV.x||1)*2:tgV.x)*.5+.5,y=bh?.4:.5-tgV.y*.5;const off=x<.08||x>.92;x=clamp(x,.12,.88);y=clamp(y,.16,.8);e.style.left=x*100+'%';e.style.top=y*100+'%';e.textContent=(off?(x<.5?'← ':'→ '):'')+(g.duel?`친구 ${task.d.toFixed(1)}m`:`목표 ${d.toFixed(0)}m`)};
 /* 도감에서 열리는 것 */
-const LOCK=[{k:'butterfly',s:3},{k:'ginkgo',s:9},{k:'comet',s:16},{k:'kiteP',s:24},{p:7,s:6},{p:8,s:12},{p:9,days:3},{p:24,c:250},{p:23,c:500},{p:25,c:800},{p:12,c:400},{p:10,c:600},{p:11,c:900}];
-const opened=l=>l.c?(sv.own||[]).includes('p'+l.p):l.days?sv.days>=l.days:starsAll()>=l.s;
+const LOCK=[{ln:7,km:1000},{ln:8,km:5000},{k:'ufo',km:10000},{ln:9,km:20000},{k:'phoenix',km:42195},{ln:10,km:70000},{p:27,km:100000},{k:'butterfly',s:3},{k:'ginkgo',s:9},{k:'comet',s:16},{k:'kiteP',s:24},{p:7,s:6},{p:8,s:12},{p:9,days:3},{p:24,c:250},{p:23,c:500},{p:25,c:800},{p:12,c:400},{p:10,c:600},{p:11,c:900}];
+const opened=l=>l.km?(sv.km||0)>=l.km:l.c?(sv.own||[]).includes('p'+l.p):l.days?sv.days>=l.days:starsAll()>=l.s;
 const lockP=id=>{const l=LOCK.find(l=>l.k===id);return l&&!opened(l)},lockPap=i=>{const l=LOCK.find(l=>l.p===i);return l&&!opened(l)};
-const lockT=l=>l.c?`코인 ${l.c}개`:l.days?`오늘의 도전 ${l.days}일 참여`:`별 ${l.s}개`;
+const lockT=l=>l.km?`총 ${kmT(l.km)} 날면`:l.c?`코인 ${l.c}개`:l.days?`오늘의 도전 ${l.days}일 참여`:`별 ${l.s}개`;
 /* 결과 */
 const starT=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const landTask=()=>{B.on=3;const was=LOCK.filter(opened),g=task.tg,sec=B.t/1.9,dist=Math.max(0,-B.z),off=g?Math.hypot(B.x-g.x,B.z-g.z):0,same=g&&Math.abs(B.y-g.y)<1.2;let n=0,msg='';
@@ -696,17 +700,22 @@ const LN=[['없음',null],
  ['번개',(g,w,h)=>{for(const s of[-1,1]){const p=[[.06,.02],[.3,.02],[.2,.26],[.34,.26],[.1,.66],[.17,.36],[.05,.36]];p.forEach((q,i)=>g[i?'lineTo':'moveTo'](w/2+s*q[0]*w*1.3,q[1]*h+30));g.closePath();const z=[[.12,.62],[.34,.62],[.26,.78],[.36,.78],[.14,.98],[.2,.84],[.1,.84]];z.forEach((q,i)=>g[i?'lineTo':'moveTo'](w/2+s*q[0]*w*1.2,q[1]*h));g.closePath()}}],
  ['꽃밭',(g,w,h)=>{const f=(x,y,r)=>{for(let i=0;i<6;i++){const a=i*Math.PI/3;g.moveTo(x+Math.cos(a)*r*.95+r*.5*Math.cos(a+1.57),y+Math.sin(a)*r*.95+r*.5*Math.sin(a+1.57));g.arc(x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,r*.5,a+1.57,a+7.85)}g.moveTo(x+r*.45,y);g.arc(x,y,r*.45,0,7)};for(const q of[[.25,.13,58],[.74,.17,66],[.5,.34,74],[.2,.5,62],[.8,.52,58],[.5,.69,66],[.22,.86,66],[.78,.87,70]])f(q[0]*w,q[1]*h,q[2])}],
  ['우주',(g,w,h)=>{const c=(x,y,r)=>{g.moveTo(x+r,y);g.arc(x,y,r,0,7)};c(w*.28,h*.2,92);c(w*.24,h*.17,22);c(w*.34,h*.24,15);c(w*.72,h*.62,112);g.moveTo(w*.72+190,h*.62-40);g.ellipse(w*.72,h*.62,194,44,-.2,0,7);c(w*.2,h*.78,54);for(const q of[[.7,.12],[.86,.27],[.5,.4],[.14,.46],[.42,.64],[.5,.88],[.86,.9]]){for(let i=0;i<=10;i++){const r=i&1?13:30,a=i*Math.PI/5-Math.PI/2;g[i?'lineTo':'moveTo'](q[0]*w+Math.cos(a)*r,q[1]*h+Math.sin(a)*r)}}}],
- ['호랑이',(g,w,h)=>{for(let i=0;i<9;i++)for(const s of[-1,1]){const y=40+i*98,q=w/2+s*w*.5;g.moveTo(q,y);g.quadraticCurveTo(w/2+s*w*.3,y+6,w/2+s*w*(.1+.05*(i%2)),y+54);g.quadraticCurveTo(w/2+s*w*.3,y+42,q,y+46)}}]];
+ ['호랑이',(g,w,h)=>{for(let i=0;i<9;i++)for(const s of[-1,1]){const y=40+i*98,q=w/2+s*w*.5;g.moveTo(q,y);g.quadraticCurveTo(w/2+s*w*.3,y+6,w/2+s*w*(.1+.05*(i%2)),y+54);g.quadraticCurveTo(w/2+s*w*.3,y+42,q,y+46)}}],
+ ['물결',(g,w,h)=>{for(let k=0;k<11;k++){const y=40+k*84,q=w/4;for(let x=-(k&1)*q/2;x<w;x+=q){g.moveTo(x,y);g.bezierCurveTo(x+q*.2,y-52,x+q*.62,y-52,x+q*.62,y-14);g.bezierCurveTo(x+q*.62,y+4,x+q*.4,y+2,x+q*.42,y-12);g.moveTo(x+q*.62,y-14);g.quadraticCurveTo(x+q*.72,y+2,x+q,y)}}}],
+ ['용 비늘',(g,w,h)=>{const r=w/8;for(let y=-20,k=0;y<h+80;y+=66,k++)for(let x=-(k&1)*r;x<=w;x+=r*2){g.moveTo(x,y);g.bezierCurveTo(x,y+52,x+r*.72,y+62,x+r,y+96);g.bezierCurveTo(x+r*1.28,y+62,x+r*2,y+52,x+r*2,y);g.moveTo(x+r,y+34);g.lineTo(x+r,y+74)}}],
+ ['공작 깃',(g,w,h)=>{const f=(x,y,a,z)=>{g.save();g.translate(x,y);g.rotate(a);for(const[k,o]of[[1,0],[.66,8],[.34,14]]){g.moveTo(0,(66+o)*z*k*.62+10*z);g.bezierCurveTo(62*k*z,20*z,44*k*z,-70*k*z,0,-76*k*z);g.bezierCurveTo(-44*k*z,-70*k*z,-62*k*z,20*z,0,(66+o)*z*k*.62+10*z)}g.restore()};for(const[n,R,z]of[[9,800,1.05],[7,600,1.02],[5,408,.94],[3,236,.8]])for(let i=0;i<n;i++){const a=(i-(n-1)/2)*(n>1?1.28/(n-1)*(n>3?1:1.15):0);f(w/2+Math.sin(a)*R*.72,h-20-Math.cos(a)*R,a,z)}g.moveTo(w/2+34,h-46);g.arc(w/2,h-46,34,0,7)}],
+ ['불꽃',(g,w,h)=>{const f=(x,y,z,m)=>{g.moveTo(x,y);g.bezierCurveTo(x-170*z*m,y-10*z,x-190*z*m,y-200*z,x-95*z*m,y-300*z);g.bezierCurveTo(x-100*z*m,y-215*z,x-50*z*m,y-215*z,x-45*z*m,y-260*z);g.bezierCurveTo(x-45*z*m,y-350*z,x-20*z*m,y-400*z,x+30*z*m,y-450*z);g.bezierCurveTo(x+15*z*m,y-340*z,x+75*z*m,y-300*z,x+95*z*m,y-215*z);g.bezierCurveTo(x+125*z*m,y-240*z,x+120*z*m,y-270*z,x+115*z*m,y-300*z);g.bezierCurveTo(x+200*z*m,y-190*z,x+165*z*m,y-10*z,x,y)};for(const m of[1,-1]){f(w/2+m*150,h-30,1.02,m);f(w/2+m*150,h-50,.55,m);f(w/2+m*160,h-480,.86,m);f(w/2+m*160,h-498,.44,m)}}]];
 const lineOf=k=>mk(PW,PH,(g,w,h)=>{const f=LN[k][1];if(!f)return;g.beginPath();f(g,w,h);g.strokeStyle='#26241f';g.lineWidth=5;g.lineJoin=g.lineCap='round';g.stroke()});
 const STP=[['별',(g,r)=>{for(let i=0;i<=10;i++){const q=i&1?r*.46:r,a=i*Math.PI/5-Math.PI/2;g[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}}],['하트',(g,r)=>{g.moveTo(0,r*.85);g.bezierCurveTo(-r*1.35,-r*.1,-r*.75,-r*1.05,0,-r*.4);g.bezierCurveTo(r*.75,-r*1.05,r*1.35,-r*.1,0,r*.85)}],['번개',(g,r)=>{[[.2,-1],[-.55,.15],[-.05,.15],[-.25,1],[.55,-.2],[.05,-.2]].forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*r,p[1]*r));g.closePath()}]];
 /* 그림판 상태: 면 두 개 */
+const lnLk=j=>{const l=LOCK.find(l=>l.ln===j);return l&&!opened(l)?l:null};
 let AR=null;const grain=(()=>{const c={};return col=>c[col]||(c[col]=mk(160,160,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-out';for(let i=0;i<1500;i++){g.fillStyle=`rgba(0,0,0,${.15+rn()*.55})`;g.fillRect(rn()*w,rn()*h,1+rn()*2.4,1+rn()*1.6)}}))})();
 const artComp=s=>mk(PW,PH,g=>{g.drawImage(s.base,0,0);g.drawImage(s.p,0,0);g.drawImage(s.l,0,0)});
 const mkSide=c=>({base:c||blank(),p:mk(PW,PH,()=>{}),l:lineOf(0),k:0,h:[]});
 const artOpen=(i,m)=>{let cur0=art[i];if(m){const c=paper(wear(m)).c;cur0=[0,1].map(j=>mk(PW,PH,(g,w,h)=>g.drawImage(c[j],0,0,w,h)))}$('psr').hidden=!!m;$('pttl').textContent=m?m.n+' 색칠하기':'종이 색칠하기';AR={i,s:0,S:[mkSide(cur0&&cur0[0]),mkSide(cur0&&cur0[1])],c:AR?AR.c:0,b:AR?AR.b:1,t:'pen',m:AR?AR.m:true,dirty:0,cur0,m0:m};$('paint').hidden=false;artUI();artDraw()};
 const artTap=(a,b,t)=>{a.setAttribute('aria-pressed',b);if(t!==undefined)a.textContent=t};
-const artUI=()=>{const C=$('pcol');if(!C.children.length){PC.forEach((c,j)=>{const b=el('button');b.style.background=c;b.setAttribute('aria-label','색 '+(j+1));b.onclick=()=>{AR.c=j;if(AR.t==='rub')AR.t='pen';artUI()};C.append(b)});LN.forEach((l,j)=>{const b=el('button',l[0]);b.id='ln'+j;b.onclick=()=>{const s=AR.S[AR.s];s.k=j;s.l=lineOf(j);AR.dirty=1;artUI();artDraw(1)};$('plin').append(b)})}
- [...C.children].forEach((b,j)=>artTap(b,j===AR.c));[...$('plin').children].forEach((b,j)=>artTap(b,j===AR.S[AR.s].k));for(const t of['pen','fill','rub','st0','st1','st2'])artTap($('pt-'+t),AR.t===t);for(let j=0;j<3;j++){artTap($('pz'+j),AR.b===j);artTap($('ps'+j),AR.i===ART0+j)}artTap($('pf0'),AR.s===0);artTap($('pf1'),AR.s===1);artTap($('pmir'),AR.m);$('pundo').disabled=!AR.S[AR.s].h.length};
+const artUI=()=>{const C=$('pcol');if(!C.children.length){PC.forEach((c,j)=>{const b=el('button');b.style.background=c;b.setAttribute('aria-label','색 '+(j+1));b.onclick=()=>{AR.c=j;if(AR.t==='rub')AR.t='pen';artUI()};C.append(b)});LN.forEach((l,j)=>{const b=el('button',l[0]);b.id='ln'+j;b.onclick=()=>{if(lnLk(j))return;const s=AR.S[AR.s];s.k=j;s.l=lineOf(j);AR.dirty=1;artUI();artDraw(1)};$('plin').append(b)})}
+ [...C.children].forEach((b,j)=>artTap(b,j===AR.c));[...$('plin').children].forEach((b,j)=>{const k=lnLk(j);artTap(b,j===AR.S[AR.s].k,k?`${LN[j][0]}, ${kmT(k.km)}`:LN[j][0]);b.disabled=!!k});for(const t of['pen','fill','rub','st0','st1','st2'])artTap($('pt-'+t),AR.t===t);for(let j=0;j<3;j++){artTap($('pz'+j),AR.b===j);artTap($('ps'+j),AR.i===ART0+j)}artTap($('pf0'),AR.s===0);artTap($('pf1'),AR.s===1);artTap($('pmir'),AR.m);$('pundo').disabled=!AR.S[AR.s].h.length};
 const artDraw=pv=>{const e=$('pcv'),g=e.getContext('2d'),s=AR.S[AR.s];if(e.width!==PW){e.width=PW;e.height=PH}g.drawImage(s.base,0,0);g.drawImage(s.p,0,0);g.drawImage(s.l,0,0);g.strokeStyle='#1f4f8230';g.lineWidth=2;g.setLineDash([6,12]);g.beginPath();g.moveTo(PW/2,0);g.lineTo(PW/2,PH);g.stroke();g.setLineDash([]);if(pv!==0&&!AR.dn)artPrev()};
 const artPrev=()=>{const i=AR.i,o=TX[i],p0=ppF;TX[i]={c:AR.S.map(artComp),t:[]};ppF=i;const q=preset(sv.id),m=mine(sv.id);try{thumb($('pprev'),(m||(q?idealOf(q):FREE)).ops)}finally{TX[i]=o;ppF=p0}};
 const artPush=()=>{const s=AR.S[AR.s];s.h.push({c:mk(PW,PH,g=>g.drawImage(s.p,0,0)),base:s.base,k:s.k,l:s.l});if(s.h.length>10)s.h.shift();AR.dirty=1};
@@ -729,16 +738,16 @@ $('pdone').onclick=()=>{const ok=artKeep();if(!ok){$('pmsg').textContent='이 �
 
 /* ================= 내 격납고 ================= */
 const HGK='paperplane2-hg',hUrl={},hImg={};let worn='',refold=null,ppF=null;
-const kmT=d=>d<1000?Math.round(d)+'m':(d/1000).toFixed(d<1e5?1:0)+'km';
+const kmT=d=>d<1000?Math.round(d)+'m':(d/1000).toFixed(d<1e5?1:0).replace('.0','')+'km';
 const MLS=[[1000,'첫 1km'],[5000,'5km 비행'],[10000,'10km 비행'],[42195,'마라톤 거리'],[100000,'100km 비행'],[325000,'서울에서 부산까지'],[1000000,'1,000km 비행']];
 const mlNow=d=>MLS.filter(x=>d>=x[0]).pop(),mlNext=d=>MLS.find(x=>d<x[0]);
 const hgSave=()=>{try{localStorage.setItem(HGK,JSON.stringify(hUrl));return true}catch(e){return false}};
 const hgImg=(id,u)=>Promise.all(u.map(x=>new Promise((y,n)=>{if(typeof x!=='string'||!x.startsWith('data:image/'))return n();const m=new Image();m.onload=()=>y(m);m.onerror=n;m.src=x}))).then(a=>{hImg[id]=a;if(worn===id)worn=''});
 const hgLoad=()=>{let o={};try{o=JSON.parse(localStorage.getItem(HGK)||'{}')||{}}catch(e){}const w=[];for(const m of sv.mine)if(Array.isArray(o[m.id])&&o[m.id].length===2){hUrl[m.id]=o[m.id];w.push(hgImg(m.id,o[m.id]).catch(()=>{}))}
  for(const m of sv.mine){m.st=m.st||{d:(sv.best[m.id]||0)+(sv.rec[m.id]||0)+(sv.city[m.id]||0),n:[sv.best,sv.rec,sv.city].filter(b=>b[m.id]).length};if(m.pap===undefined&&!isArt(sv.pap))m.pap=sv.pap}
- if(w.length)Promise.all(w).then(()=>{if(scr==='home')home();else if(mine(sv.id))skin()})};
+ if(sv.km===undefined)sv.km=Math.max(sv.mine.reduce((a,m)=>a+m.st.d,0),[sv.best,sv.rec,sv.city].reduce((a,o)=>a+Object.values(o||{}).reduce((x,y)=>x+(+y||0),0),0));if(w.length)Promise.all(w).then(()=>{if(scr==='home')home();else if(mine(sv.id))skin()})};
 const hgKeepArt=(m,c)=>{const cs=c.map(e=>mk(480,679,(g,w,h)=>g.drawImage(e,0,0,w,h)));m.art=1;m.rv=(m.rv||0)+1;hImg[m.id]=cs;hUrl[m.id]=cs.map(e=>e.toDataURL('image/jpeg',.82));worn='';return hgSave()};
-PP[HG]=PP[0];
+PP[HG]=PP[0];PAP.push(['금박지',()=>mk(PW,PH,(g,w,h)=>{g.fillStyle='#cfa23a';g.fillRect(0,0,w,h);for(let i=0;i<360;i++){const x=rn()*w,y=rn()*h,r=20+rn()*70,a=rn()*6.3;g.fillStyle=rn()<.5?`rgba(255,240,170,${.08+rn()*.3})`:`rgba(110,66,8,${.05+rn()*.17})`;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);g.lineTo(x+Math.cos(a+.6+rn())*r*.8,y+Math.sin(a+.6+rn())*r*.8);g.fill()}})]);PP[27]=[1.2,1,0,'묵직하고 빳빳해요. 세게 던지세요.'];if(PAP.length!==28)console.error('pap');
 /* 비행기가 입은 종이 번호 */
 const wear=m=>{if(!m.art||!hImg[m.id])return m.pap;const k=m.id;if(worn!==k){worn=k;art[HG]=hImg[k].map(e=>mk(PW,PH,(g,w,h)=>g.drawImage(e,0,0,w,h)));repaper(HG);PP[HG]=PP[m.pap]||PP[0]}return HG};
 const papOf=()=>{if(ppF!==null)return ppF;if(task&&task.pap!==undefined)return task.pap;const m=refold&&scr!=='home'?refold:mine(sv.id);return m&&m.pap!==undefined?wear(m):sv.pap};
@@ -749,10 +758,10 @@ const nmT=n=>{const b=NMS.filter(x=>!sv.mine.some(m=>m.n===x+'호'));return(b.le
 let nmM=null,nmC=null;const nmOpen=(m,cb)=>{nmM=m;nmC=cb;$('nmi').value=m.n;$('nmbox').hidden=false};
 $('nmr').onclick=()=>{$('nmi').value=nmT()};const nmDone=()=>{if(!nmM)return;const v=$('nmi').value.trim().slice(0,12);if(v){nmM.n=v;if(cur&&cur.id===nmM.id)cur.name=v;save()}$('nmbox').hidden=true;const c=nmC;nmM=nmC=null;c&&c()};$('nmo').onclick=nmDone;$('nmi').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing)nmDone()};
 /* 날 때마다 쌓기 */
-const hgFly=()=>{const m=cur&&mine(cur.id),e=$('rhg'),d=Math.max(0,-B.z);if(!m){e.textContent='격납고에 넣으면 이름을 붙이고, 날 때마다 거리가 쌓여요.';return}m.st=m.st||{d:0,n:0};const a=mlNow(m.st.d);m.st.d+=d;m.st.n++;save();hgLine(m,mlNow(m.st.d)!==a)};
+const hgFly=()=>{const m=cur&&mine(cur.id),e=$('rhg'),d=Math.max(0,-B.z);gfAdd(d);if(!m){e.textContent='격납고에 넣으면 이름을 붙이고, 날 때마다 거리가 쌓여요.';return}m.st=m.st||{d:0,n:0};const a=mlNow(m.st.d);m.st.d+=d;m.st.n++;save();hgLine(m,mlNow(m.st.d)!==a)};
 const hgLine=(m,up)=>{const x=mlNext(m.st.d),w=mlNow(m.st.d);$('rhg').textContent=up?`${m.n}, ${w[1]} 달성! 지금까지 ${kmT(m.st.d)} 날았어요.`:`${m.n} 총 ${kmT(m.st.d)}`+(x?`, ${x[1]}까지 ${kmT(x[0]-m.st.d)}`:'');if(up)chime()};
 /* 격납고 화면 */
-const hSh={};const hgOpen=()=>{const G=$('hgl'),t=sv.mine.reduce((a,m)=>a+(m.st?m.st.d:0),0);G.textContent='';$('hgs').textContent=sv.mine.length?`비행기 ${sv.mine.length}대가 모두 합쳐 ${kmT(t)} 날았어요.`:'아직 비어 있어요. 비행기를 날린 뒤 격납고에 넣기를 눌러 보세요.';
+const hSh={};const hgOpen=()=>{gfRow();const G=$('hgl'),t=sv.mine.reduce((a,m)=>a+(m.st?m.st.d:0),0);G.textContent='';$('hgs').textContent=sv.mine.length?`비행기 ${sv.mine.length}대가 모두 합쳐 ${kmT(t)} 날았어요.`:'아직 비어 있어요. 비행기를 날린 뒤 격납고에 넣기를 눌러 보세요.';
  const ct=isCity()?1:0;for(const m of sv.mine){const key=(m.rv||0)+'/'+m.pap+'/'+ct+'/'+(hImg[m.id]?1:0);if(!hSh[m.id]||hSh[m.id].k!==key){ppF=m.pap===undefined?sv.pap:wear(m);try{setPlane(m.ops,m.wing,m.sp);snap3(400,280,[.72,.42,.14,1.02,-.01],e=>{hSh[m.id]={k:key,c:mk(400,280,g=>g.drawImage(e,0,0,400,280))}})}finally{ppF=null}}
   const st=m.st||{d:0,n:0},b=el('button','','hgc'),c=mk(400,280,g=>g.drawImage(hSh[m.id].c,0,0)),x=mlNext(st.d),w=mlNow(st.d),p=w?w[0]:0,bar=el('i'),f=el('i');bar.className='hgb';f.style.width=x?clamp((st.d-p)/(x[0]-p),0,1)*100+'%':'100%';bar.append(f);b.id='hg-'+m.id;b.append(c,el('b',m.n),el('span',`${kmT(st.d)}, ${st.n}번 비행`),bar,el('small',x?`${x[1]}까지 ${kmT(x[0]-st.d)}`:'모든 거리를 넘었어요'));if(m.id===sv.id)b.setAttribute('aria-current','true');b.onclick=()=>{sv.id=m.id;sv.tab='mine';save();$('hang').hidden=true;home()};G.append(b)}
  pick();$('hang').hidden=false;$('hang').scrollTop=0};$('hgx').onclick=()=>{$('hang').hidden=true};
@@ -775,6 +784,17 @@ $('pha').onclick=()=>{ph.a=(ph.a+1)%PHA.length;photoShot()};$('phx').onclick=()=
 $('phd').onclick=()=>{const a=el('a');a.href=ph.u;a.download='paper-plane.jpg';document.body.append(a);a.click();a.remove();$('phm').textContent='저장되지 않았으면 사진을 길게 눌러 저장하세요.'};
 $('phs').onclick=async()=>{try{await navigator.share({files:[ph.f]})}catch(e){if(e&&e.name!=='AbortError')$('phm').textContent='여기서는 공유가 안 돼요. 사진을 길게 눌러 저장하세요.'}};
 
+
+/* ================= 날아간 거리로 열리는 선물 ================= */
+const GF=LOCK.filter(l=>l.km),gfN=l=>l.ln?LN[l.ln][0]+' 도안':l.k?preset(l.k).n+' 접기':PAP[l.p][0],gfNext=()=>GF.find(l=>!opened(l));
+const gfPic=(e,l)=>{if(l.k){ppF=16;try{thumb(e,idealOf(preset(l.k)).ops)}finally{ppF=null}return}e.width=124;e.height=144;const g=e.getContext('2d');if(l.ln){g.fillStyle='#fff';g.fillRect(12,0,100,144);g.drawImage(lineOf(l.ln),0,0,PW,PH,12,1,100,142)}else g.drawImage(paper(l.p).c[1],0,0,PW,PH,12,1,100,142)};
+let gfQ=[];
+const gfAdd=d=>{sv.km=sv.km||0;const a=GF.filter(opened);sv.km+=d;for(const l of GF)if(opened(l)&&!a.includes(l))gfQ.push(l);const n=gfNext(),i=GF.indexOf(n),p=i>0?GF[i-1].km:0;$('gfb').hidden=false;$('gft').textContent=n?`다음 선물 ${gfN(n)}까지 ${kmT(n.km-sv.km)}`:'거리 선물을 모두 열었어요';$('gfw').style.width=(n?clamp((sv.km-p)/(n.km-p),.01,1):1)*100+'%';setTimeout(gfShow,500)};
+const gfShow=()=>{if(!gfQ.length||!$('gift').hidden)return;const l=gfQ.shift();$('gfh').textContent=gfN(l);$('gfp').textContent=`모두 합쳐 ${kmT(l.km)}를 날았어요. ${l.ln?'색칠하기에서 쓸 수 있어요.':l.k?'별난 탭에서 접을 수 있어요.':'종이 줄에서 고를 수 있어요.'}`;gfPic($('gfc'),l);$('gift').hidden=false;chime();buzz([20,40,30]);
+ $('gfgo').onclick=()=>{$('gift').hidden=true;gfQ=[];if(task){task=null;clrHash()}if(l.k){sv.id=l.k;save();home()}else if(l.p!==undefined){if(mine(sv.id))sv.id='swallow';sv.pap=l.p;save();home()}else{if(mine(sv.id))sv.id='swallow';home();artOpen([0,1,2].map(j=>ART0+j).find(j=>!art[j])||ART0);const s=AR.S[0];s.k=l.ln;s.l=lineOf(l.ln);AR.t='fill';AR.dirty=1;artUI();artDraw();$('plin').scrollLeft=$('ln'+l.ln).offsetLeft-120}}};
+$('gfx').onclick=()=>{$('gift').hidden=true;gfShow()};$('gfb').onclick=()=>hgOpen();
+/* 격납고 위쪽 선물 줄 */
+const gfRow=()=>{const Q=$('gfr');Q.textContent='';for(const l of GF){const h=opened(l),d=el('div','',h?'gfi on':'gfi'),e=el('canvas');gfPic(e,l);d.append(e,el('b',gfN(l)),el('small',h?'열렸어요':`총 ${kmT(l.km)}`));Q.append(d)}const n=gfNext();$('gfs').textContent=`지금까지 모두 ${kmT(sv.km||0)}`+(n?`, 다음 선물까지 ${kmT(n.km-(sv.km||0))}`:'')};
 
 /* ================= 접는 책상 ================= */
 let VW=0,VH=0,dpr=1,desk;
