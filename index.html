@@ -1487,8 +1487,9 @@ const obDraw=t=>{if(!obG.visible)return;for(let n=0;n<8;n++){const o=obs.find(q=
  for(const o of obs){if(o.k==='drone'){o.g.position.set(o.x,o.y+Math.sin(t*3+o.ph)*.06,o.z);o.g.rotation.set(0,Math.sin(t*.7)*.4,o.up?0:-Math.cos(B.t*o.sp+o.ph)*.22);o.g.userData.e.visible=(t*2.4+o.ph)%1<.55}else if(o.k==='quilt')o.g.userData.m.rotation.x=Math.sin(t*1.7+o.ph)*.14}};
 
 /* ================= 코인, 아이템, 상점 ================= */
-const IT=[{k:'up',n:'상승 바람',s:'상승',c:30,d:'떨어질 것 같을 때 누르면 한 번 솟아올라요.'},{k:'dash',n:'순간 가속',s:'가속',c:30,d:'3초 동안 가라앉지 않고 쭉 뻗어요.'},{k:'mag',n:'코인 자석',s:'자석',c:25,d:'12초 동안 가까운 코인이 끌려와요.'},{k:'shd',n:'콤보 지킴이',s:'지킴이',c:40,d:'누른 뒤 한 번 부딪혀도 콤보가 안 끊겨요. 건물 벽은 못 막아요.'}];
+const IT=[{k:'up',n:'상승 바람',s:'상승',c:30,d:'떨어질 것 같을 때 누르면 한 번 솟아올라요.'},{k:'dash',n:'순간 가속',s:'가속',c:30,d:'3초 동안 가라앉지 않고 쭉 뻗어요.'},{k:'shd',n:'콤보 지킴이',s:'지킴이',c:40,d:'누른 뒤 한 번 부딪혀도 콤보가 안 끊겨요. 건물 벽은 못 막아요.'}];
 const TR=[{k:'',n:'없음',c:0,v:[]},{k:'white',n:'흰 연기',c:200,v:['#ffffff']},{k:'red',n:'빨간 연기',c:350,v:['#ff5a45']},{k:'blue',n:'파란 연기',c:350,v:['#58b4ff']},{k:'gold',n:'금빛 연기',c:600,v:['#ffd35c']},{k:'rain',n:'무지개',c:900,v:['#ff5a45','#ffb03a','#ffe75c','#62d68b','#58b4ff','#a98bff']}];
+/* 없앤 자석: 남은 것은 코인으로 돌려줌 */if(sv.inv&&sv.inv.mag!==undefined){sv.coin=(sv.coin||0)+25*sv.inv.mag;delete sv.inv.mag;if(sv.eq==='mag')sv.eq='';save()}
 const itemOn=()=>rush()&&!task&&!rmt&&!sv.prc,own=k=>!k||(sv.own||[]).includes(k),hav=k=>(sv.inv&&sv.inv[k])||0;
 /* 코인 놓기 */
 const CNM=240,cnG=new T.InstancedMesh(new T.CylinderGeometry(.46,.46,.12,20).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:'#f2b632',emissive:'#c98412',emissiveIntensity:.75,roughness:.35,metalness:.25}),CNM);cnG.frustumCulled=false;cnG.visible=false;let coins=[];
@@ -1513,12 +1514,12 @@ const coinFxDraw=t=>{const dt=clamp(t-cfT,0,.05);cfT=t;cpM.visible=cnG.visible;f
  cnGot=cnGot.filter(o=>{o.g0+=dt;return o.g0<.36&&o.got})};
 /* 먹은 코인: 비행기 위로 튀어 오르며 커졌다가 사라진다 */
 const coinPop=(o,t)=>{const f=o.g0/.36,k=(1-f)**2,z=o.v>1?.62:.42;D.position.set(B.x+o.gx*k,B.y+o.gy*k+1.25*Math.sin(f*1.9),B.z+o.gz*k);D.scale.setScalar(z*(f<.3?1+f*2:Math.max(0,1.6*(1-(f-.3)/.7))));D.rotation.set(0,t*3.2+f*16,0)};
-let cdT=0;const coinStep=(dt,pz)=>{for(const o of coins){if(o.got)continue;const dz=o.z-B.z;if(Math.abs(dz)>10&&!(o.pull))continue;let d=Math.hypot(o.x-B.x,o.y-B.y,dz);if(B.mag>0&&(d<9||o.pull)){o.pull=1;const k=Math.min(1,(B.v+13)*dt/Math.max(.1,d));o.x=lerp(o.x,B.x,k);o.y=lerp(o.y,B.y,k);o.z=lerp(o.z,B.z,k);d=Math.hypot(o.x-B.x,o.y-B.y,o.z-B.z)}
+let cdT=0;const coinStep=(dt,pz)=>{for(const o of coins){if(o.got)continue;const dz=o.z-B.z;if(Math.abs(dz)>10)continue;const d=Math.hypot(o.x-B.x,o.y-B.y,dz);
   if(d<2.3||(pz>=o.z&&B.z<o.z&&Math.hypot(o.x-B.x,(o.y-B.y)*.8)<2.4)){o.got=1;B.cn+=o.v;if(B.cb)B.cbT=Math.min(5.5,B.cbT+.3);coinFx(o)}}};
 const coinDraw=t=>{coinFxDraw(t);if(!cnG.visible)return;for(let i=0;i<CNM;i++){const o=coins[i];if(o&&o.got&&o.g0<.36){coinPop(o,t);D.updateMatrix();cnG.setMatrixAt(i,D.matrix);continue}if(!o||o.got){D.scale.setScalar(0);D.position.set(0,-60,0)}else{D.position.set(o.x,o.y+Math.sin(t*2+o.z)*.08,o.z);D.scale.setScalar(o.v>1?1.6:1)}D.rotation.set(0,t*3.2+i*.35,0);D.updateMatrix();cnG.setMatrixAt(i,D.matrix)}cnG.instanceMatrix.needsUpdate=true};
 /* 아이템 쓰기 */
-const useItem=()=>{const k=sv.eq;if(!B||B.on!==1||!itemOn()||B.it||!k||!hav(k))return;B.it=k;sv.inv[k]--;save();buzz(40);if(k==='up'){B.upT=1.7;B.stn=0;B.v=Math.max(B.v,10);B.gl=Math.max(B.gl||0,3.4);whoosh();pop('솟아올라요!',1)}if(k==='dash'){B.dsh=5.7;B.stn=0;whoosh();pop('순간 가속!',1)}if(k==='mag'){B.mag=22.8;chime();pop('코인 자석!',1)}if(k==='shd'){B.shd=1;chime();pop('콤보 지킴이 준비!',1)}itBtn()};
-const itemStep=dt=>{if(B.upT>0){B.upT-=dt;if(B.y<40)B.y+=7.2*dt;B.bst=Math.max(B.bst,.35)}if(B.dsh>0){B.dsh-=dt;B.v=Math.max(B.v,18.5);B.gl=Math.max(B.gl||0,2.2);B.bst=Math.max(B.bst,.6)}if(B.mag>0)B.mag-=dt};
+const useItem=()=>{const k=sv.eq;if(!B||B.on!==1||!itemOn()||B.it||!k||!hav(k))return;B.it=k;sv.inv[k]--;save();buzz(40);if(k==='up'){B.upT=1.7;B.stn=0;B.v=Math.max(B.v,10);B.gl=Math.max(B.gl||0,3.4);whoosh();pop('솟아올라요!',1)}if(k==='dash'){B.dsh=5.7;B.stn=0;whoosh();pop('순간 가속!',1)}if(k==='shd'){B.shd=1;chime();pop('콤보 지킴이 준비!',1)}itBtn()};
+const itemStep=dt=>{if(B.upT>0){B.upT-=dt;if(B.y<40)B.y+=7.2*dt;B.bst=Math.max(B.bst,.35)}if(B.dsh>0){B.dsh-=dt;B.v=Math.max(B.v,18.5);B.gl=Math.max(B.gl||0,2.2);B.bst=Math.max(B.bst,.6)}};
 const itBtn=()=>{const k=sv.eq,i=IT.find(x=>x.k===k),on=B&&scr==='fly'&&B.on===1&&itemOn()&&i&&(B.it?false:hav(k)>0);$('itb').hidden=!on;if(on)$('itb').textContent=i.n};
 $('itb').onpointerdown=e=>{e.preventDefault();e.stopPropagation();useItem()};$('itb').onclick=e=>{if(e.detail===0)useItem()};
 addEventListener('keydown',e=>{if(e.code==='KeyX'&&!e.repeat)useItem()});
